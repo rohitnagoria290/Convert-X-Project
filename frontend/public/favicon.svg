@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="ConvertX">
+  <path d="M6 3h14l6 6v20H6z" fill="#5b3df5"/>
+  <path d="M20 3l6 6h-6z" fill="#b9acff"/>
+  <path d="M11 14l10 10M21 14L11 24" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

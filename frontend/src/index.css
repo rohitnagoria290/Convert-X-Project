@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/instrument-sans";
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-paper: #ffffff;
+  --color-wash: #f6f5fb;
+  --color-ink: #17162b;
+  --color-ink-soft: #55536e;
+  --color-line: #e3e1f0;
+  --color-line-strong: #c9c6df;
+
+  --color-accent-50: #f1eeff;
+  --color-accent-100: #e4deff;
+  --color-accent-200: #cfc5ff;
+  --color-accent-500: #6c4ff7;
+  --color-accent-600: #5b3df5;
+  --color-accent-700: #4528d6;
+  --color-accent-800: #35209f;
+
+  --color-ok: #15703f;
+  --color-ok-bg: #e8f6ee;
+  --color-warn: #8a5200;
+  --color-warn-bg: #fff4df;
+  --color-danger: #b3261e;
+  --color-danger-bg: #fdecea;
+
+  --radius-field: 8px;
+  --radius-panel: 16px;
+  --shadow-lift: 0 1px 2px rgb(23 22 43 / 0.06), 0 12px 32px -12px rgb(69 40 214 / 0.28);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid var(--color-accent-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection { background: var(--color-accent-200); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* The file-tab: every format name in the product is drawn as a small file with a folded corner. */
+  .ext {
+    --fold: 7px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1rem 0.5rem 0.1rem 0.45rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-accent-800);
+    background: var(--color-accent-100);
+    border-radius: 5px 0 5px 5px;
+    clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%);
+    white-space: nowrap;
+  }
+  .ext::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--fold);
+    height: var(--fold);
+    background: linear-gradient(225deg, transparent 50%, var(--color-accent-200) 50%);
+  }
+  .ext-lg { --fold: 12px; font-size: 1.5rem; padding: 0.2rem 0.85rem 0.25rem 0.7rem; border-radius: 8px 0 8px 8px; }
+  .ext-muted { color: var(--color-ink-soft); background: var(--color-wash); }
+  .ext-muted::after { background: linear-gradient(225deg, transparent 50%, var(--color-line) 50%); }
+
+  .hero-in { animation: hero-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes hero-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  .spin { animation: spin 0.9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .sweep {
+    background: linear-gradient(90deg, transparent, var(--color-accent-500), transparent);
+    background-size: 50% 100%;
+    background-repeat: no-repeat;
+    animation: sweep 1.3s ease-in-out infinite;
+  }
+  @keyframes sweep {
+    from { background-position: -60% 0; }
+    to { background-position: 160% 0; }
+  }
+}
